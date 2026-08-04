@@ -1,0 +1,1 @@
+![Ford GT Hero](https://github.com/tweeedlex/ford-gt-landing/blob/main/docs/hero.png?raw=true)
