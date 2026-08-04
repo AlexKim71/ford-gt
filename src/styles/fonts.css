@@ -1,0 +1,26 @@
+/* Self-hosted, latin subsets. Archivo: variable (wght 100–900, wdth 62–125%). */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('../assets/fonts/archivo-var.woff2') format('woff2');
+}
+
+/* B612 Mono — designed by Airbus for cockpit displays. */
+@font-face {
+  font-family: 'B612 Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/b612mono-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'B612 Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/b612mono-700.woff2') format('woff2');
+}

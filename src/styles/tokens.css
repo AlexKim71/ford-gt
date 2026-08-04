@@ -1,0 +1,73 @@
+:root {
+  /* ---- Palette: Carbon × ’67 Heritage scarlet (see DESIGN.md) ----
+     The photography leads: the #1 Heritage car is scarlet + white roundel on
+     a black show floor. Gulf blue survives exactly one place — the drenched
+     Heritage inversion — the way the livery survives in the archive. */
+  --carbon: oklch(0.17 0.005 260); /* ≈ #0B0C0E */
+  --panel: oklch(0.21 0.008 255); /* ≈ #131519 */
+  --ink: oklch(0.94 0.006 85); /* ≈ #EDEAE4 */
+  --dim: oklch(0.68 0.012 255); /* ≈ #989DA8, ≥4.5:1 on carbon */
+  --scarlet: oklch(0.62 0.23 29); /* ≈ #F23A24 — the car, the redline */
+  --gulf: oklch(0.78 0.09 235); /* ≈ #86C3E8 — heritage inversion only */
+  --gulf-deep: oklch(0.35 0.06 245); /* ≈ #1E4258, text on gulf */
+  --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  --line-soft: color-mix(in oklab, var(--ink) 8%, transparent);
+  --accent: var(--scarlet);
+
+  /* ---- Type ---- */
+  --font-display: 'Archivo', 'Arial Narrow', Impact, sans-serif;
+  --font-mono: 'B612 Mono', 'Cascadia Mono', Consolas, monospace;
+
+  /* 1.333 modular, fluid */
+  --fs--1: clamp(0.7rem, 0.66rem + 0.18vw, 0.8rem);
+  --fs-0: clamp(0.98rem, 0.92rem + 0.28vw, 1.13rem);
+  --fs-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --fs-3: clamp(1.9rem, 1.5rem + 1.7vw, 2.67rem);
+  --fs-4: clamp(2.3rem, 1.8rem + 2.6vw, 3.55rem);
+  --fs-5: clamp(2.8rem, 2rem + 3.7vw, 4.25rem);
+  /* wordmark: brand-voice exception above the h-scale ceiling (DESIGN.md) */
+  --fs-wordmark: clamp(2.4rem, 10.5vw, 9.5rem);
+
+  /* ---- Space (fluid where it breathes) ---- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: clamp(2rem, 1.6rem + 2vw, 3.5rem);
+  --sp-7: clamp(3rem, 2.4rem + 3vw, 5.25rem);
+  --sp-8: clamp(4.5rem, 3.5rem + 5vw, 8rem);
+  --sp-9: clamp(7rem, 5rem + 10vh, 12rem);
+
+  --content-max: 72rem;
+  --prose-max: 65ch;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 180ms;
+  --t-med: 420ms;
+
+  /* ---- Z scale ---- */
+  --z-canvas: 0;
+  --z-content: 1;
+  --z-hud: 10;
+  --z-tach: 20;
+  --z-cursor: 40;
+  --z-preloader: 50;
+}
+
+/* Gulf inversion scope (Heritage) */
+[data-theme='gulf'] {
+  --surface: var(--gulf);
+  --on-surface: var(--gulf-deep);
+}
+
+/* Drive modes recolor the page-wide accent */
+:root[data-mode='track'] {
+  --accent: var(--ink);
+}
+:root[data-mode='vmax'] {
+  --accent: var(--dim);
+}

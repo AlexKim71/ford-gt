@@ -1,0 +1,748 @@
+/* ============ Shared station shell ============ */
+.st {
+  position: relative;
+  z-index: var(--z-content);
+  padding: var(--sp-9) clamp(1.25rem, 4vw, 4rem);
+}
+
+.st__inner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+.st__title {
+  font-size: var(--fs-5);
+  max-width: min(100%, 18ch);
+  margin-bottom: var(--sp-6);
+  overflow-wrap: break-word;
+}
+
+.st__lede {
+  font-size: var(--fs-1);
+  line-height: 1.45;
+  color: var(--dim);
+  max-width: 42ch;
+  margin-bottom: var(--sp-7);
+}
+
+/* ---- shared photo treatment: hairline frame, mono caption plate ---- */
+.aero__photo,
+.aero__detail,
+.power__photo,
+.her__photo,
+.her__inset {
+  position: relative;
+  margin: 0;
+}
+
+.aero__photo img,
+.aero__detail img,
+.power__photo img,
+.her__photo img,
+.her__inset img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aero__photo figcaption,
+.aero__detail figcaption,
+.power__photo figcaption,
+.her__photo figcaption,
+.her__inset figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: var(--sp-2) var(--sp-3);
+  background: color-mix(in oklab, var(--carbon) 80%, transparent);
+  color: var(--dim);
+  font-size: var(--fs--1);
+  letter-spacing: 0;
+}
+
+/* Reveal figures clip from the left; the base image remains readable without JS. */
+figure.reveal {
+  overflow: hidden;
+}
+
+figure.reveal img {
+  will-change: transform;
+}
+
+/* ============ ST-01 · HERO ============ */
+.st-hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: var(--sp-8);
+  padding-bottom: var(--sp-8);
+  overflow: clip;
+}
+
+/* the car itself — full-bleed, cropped to keep the venue's wall out of frame */
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+}
+
+.hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 82%; /* nose-heavy crop: car + reflective floor, wall text gone */
+  transform-origin: 60% 70%;
+}
+
+/* readability scrims: carbon rises from the left and the floor */
+.hero__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--carbon) 86%, transparent) 0%, color-mix(in oklab, var(--carbon) 24%, transparent) 42%, transparent 76%),
+    linear-gradient(0deg, color-mix(in oklab, var(--carbon) 36%, transparent) 0%, color-mix(in oklab, var(--carbon) 24%, transparent) 22%, transparent 50%),
+    linear-gradient(180deg, color-mix(in oklab, var(--carbon) 48%, transparent) 0%, transparent 26%);
+}
+
+.hero__wind {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.5vh, var(--sp-4));
+  width: 100%;
+  max-width: min(100%, 92rem);
+}
+
+.hero__wordmark {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.hero__mask {
+  display: block;
+  margin: -0.08em -0.16em -0.12em 0;
+  padding: 0.08em 0.16em 0.12em 0;
+  overflow: hidden;
+}
+
+.hero__line {
+  display: block;
+  font-size: var(--fs-wordmark);
+  line-height: 0.98;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero__line--ghost {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--ink) 62%, transparent);
+}
+
+.hero__sub {
+  font-size: var(--fs-1);
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 54ch;
+}
+
+.hero__sub strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 0.35em;
+}
+
+.hero__cue {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--dim);
+  margin-top: var(--sp-4);
+}
+
+/* ============ ST-02 · AEROBODY ============ */
+.st-aero {
+  padding-block: var(--sp-9);
+}
+
+.aero__grid {
+  max-width: calc(var(--content-max) + 8rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+/* long display words never get to widen the columns */
+.aero__grid > *,
+.power__grid > * {
+  min-width: 0;
+}
+
+.aero__copy {
+  position: sticky;
+  top: var(--sp-7);
+}
+
+/* the media column staggers: big rear study, then the lamp macro offset left */
+.aero__media {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.aero__photo {
+  aspect-ratio: 3 / 2;
+}
+
+.aero__detail {
+  aspect-ratio: 16 / 9;
+  width: 72%;
+  margin-left: -14%; /* slips under the copy column — breaks the two-column grid on purpose */
+}
+
+.callouts {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-5);
+  margin-bottom: var(--sp-7);
+  max-width: 40ch;
+}
+
+.callout {
+  position: relative;
+  padding-top: var(--sp-4);
+}
+
+.callout__rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+}
+
+.callout__rule::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 26px;
+  height: 5px;
+  background: var(--accent);
+}
+
+.callout__label {
+  color: var(--ink);
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs--1);
+}
+
+.callout__body {
+  color: var(--dim);
+  font-size: var(--fs-0);
+}
+
+.datachip {
+  display: inline-block;
+  border: 1px solid var(--line);
+  padding: var(--sp-2) var(--sp-4);
+  color: var(--accent);
+}
+
+/* ============ ST-03 · POWERPLANT ============ */
+.power__grid {
+  max-width: calc(var(--content-max) + 8rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.power__photo {
+  aspect-ratio: 4 / 3;
+}
+
+.power__figure {
+  --burst: 0;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  margin: var(--sp-7) 0;
+}
+
+/* Red pressure wave behind the figure, opacity driven by scroll velocity */
+.power__figure::before {
+  content: '';
+  position: absolute;
+  inset: -22% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--scarlet) 22%, transparent),
+    transparent 72%
+  );
+  opacity: var(--burst);
+}
+
+.power__digits {
+  font-size: clamp(5rem, 15vw, 13rem);
+  line-height: 0.85;
+  letter-spacing: 0;
+}
+
+.odo__col {
+  display: inline-block;
+  height: 0.85em;
+  overflow: hidden;
+}
+
+.odo__strip {
+  display: flex;
+  flex-direction: column;
+}
+
+.odo__strip i {
+  font-style: normal;
+  height: 0.85em;
+  line-height: 0.85;
+}
+
+.power__unit {
+  color: var(--dim);
+  font-size: var(--fs-1);
+}
+
+.power__note {
+  display: block;
+  color: var(--dim);
+  font-size: var(--fs--1);
+  letter-spacing: 0;
+  margin-top: var(--sp-2);
+}
+
+/* one continuous instrument line — no chip grid */
+.power__spec {
+  color: var(--dim);
+  border-top: 1px solid var(--line);
+  padding-top: var(--sp-4);
+  max-width: 52ch;
+  line-height: 1.75;
+}
+
+/* ============ ST-04 · VELOCITY ============ */
+.st-velocity {
+  padding-inline: 0;
+  overflow: clip;
+  position: relative;
+}
+
+/* Sebring at speed — the whole station rides on the blur */
+.vel__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+}
+
+.vel__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  will-change: transform;
+}
+
+.vel__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--carbon) 0%, color-mix(in oklab, var(--carbon) 88%, transparent) 30%, color-mix(in oklab, var(--carbon) 90%, transparent) 72%, var(--carbon) 100%),
+    color-mix(in oklab, var(--carbon) 78%, transparent);
+}
+
+.st-velocity > :not(.vel__photo) {
+  position: relative;
+  z-index: 1;
+}
+
+.vel__marquee {
+  white-space: nowrap;
+  width: max-content;
+  padding: var(--sp-3) clamp(1.25rem, 4vw, 4rem);
+  border-block: 1px solid var(--line-soft);
+  color: var(--dim);
+}
+
+/* both bands run only while the station is on screen; halves are identical so
+   the -50% loop is seamless */
+.st-velocity.is-active .vel__marquee {
+  animation: vel-run 16s linear infinite;
+}
+
+.st-velocity.is-active .vel__marquee--rev {
+  animation-direction: reverse;
+}
+
+@keyframes vel-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vel__marquee {
+    animation: none !important;
+  }
+}
+
+.vel__viewport {
+  padding: var(--sp-7) clamp(1.25rem, 4vw, 4rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--carbon);
+}
+
+.vel__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.vel__track {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(3rem, 10vw, 9rem);
+  width: max-content;
+}
+
+.vel__marker {
+  width: min(70vw, 26rem);
+}
+
+.vel__value {
+  font-size: clamp(4rem, 12vw, 10rem);
+  color: var(--ink);
+}
+
+.vel__value small {
+  font-size: 0.35em;
+  color: var(--ink);
+  margin-left: 0.06em;
+}
+
+.vel__marker--vmax .vel__value {
+  color: var(--scarlet);
+}
+
+.vel__label {
+  color: var(--scarlet);
+  margin: var(--sp-3) 0 var(--sp-2);
+}
+
+.vel__note {
+  color: var(--ink);
+  max-width: 32ch;
+}
+
+/* ============ ST-05 · HERITAGE (gulf inversion) ============ */
+.st-heritage {
+  background: var(--surface);
+  color: var(--on-surface);
+  border-top: 6px solid var(--gulf-deep);
+  overflow: clip;
+}
+
+.st-heritage .st__title {
+  max-width: 16ch;
+}
+
+.her__ticker {
+  position: absolute;
+  top: var(--sp-6);
+  right: clamp(1.25rem, 4vw, 4rem);
+  font-size: clamp(3.4rem, 10vw, 9rem);
+  line-height: 1;
+  color: color-mix(in oklab, var(--gulf-deep) 20%, transparent);
+}
+
+.her__photo {
+  aspect-ratio: 8 / 5;
+  max-height: 72vh;
+  margin-bottom: var(--sp-7);
+}
+
+.her__photo figcaption,
+.her__inset figcaption {
+  background: color-mix(in oklab, var(--gulf-deep) 88%, transparent);
+  color: var(--gulf);
+}
+
+.her__split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--sp-6);
+}
+
+.her__year {
+  font-size: var(--fs-4);
+  margin-bottom: var(--sp-3);
+}
+
+.her__era p {
+  max-width: 38ch;
+}
+
+.her__inset {
+  margin-top: var(--sp-5);
+  aspect-ratio: 3 / 2;
+  max-width: 30rem;
+}
+
+.her__punch {
+  font-size: var(--fs-4);
+  max-width: 14ch;
+  margin: var(--sp-7) 0;
+}
+
+.her__subhead {
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-2);
+}
+
+/* Logbook rows with the Gulf entry tabbed in blue. */
+.editions {
+  list-style: none;
+  padding: 0;
+  max-width: 56rem;
+  border-top: 1px solid color-mix(in oklab, var(--gulf-deep) 35%, transparent);
+}
+
+.edition {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) 1fr;
+  gap: var(--sp-4);
+  align-items: baseline;
+  padding: var(--sp-3) var(--sp-2);
+  border-bottom: 1px solid color-mix(in oklab, var(--gulf-deep) 35%, transparent);
+}
+
+.edition--gulf {
+  position: relative;
+  background: color-mix(in oklab, white 34%, transparent);
+}
+
+.edition--gulf::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 26px;
+  height: 5px;
+  background: var(--gulf-deep);
+}
+
+.edition__name {
+  font-weight: 700;
+  font-size: var(--fs--1);
+}
+
+.edition__note {
+  font-size: var(--fs-0);
+}
+
+/* ============ ST-06 · COCKPIT ============ */
+/* canopy vignette: closes in while the station holds the screen */
+.st-cockpit::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 92% 76% at 50% 46%, transparent 56%, var(--carbon) 99%);
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-out);
+}
+
+.st-cockpit.is-pov::after {
+  opacity: 1;
+}
+
+.st-cockpit .st__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.cp__facts {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-7);
+  max-width: 44rem;
+}
+
+.cp__facts li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--sp-4);
+  align-items: baseline;
+  color: var(--dim);
+  border-bottom: 1px solid var(--line-soft);
+  padding-bottom: var(--sp-3);
+}
+
+.cp__fact-label {
+  color: var(--scarlet);
+}
+
+.modes {
+  border: 1px solid var(--line);
+  padding: var(--sp-5);
+  max-width: 34rem;
+}
+
+.modes legend {
+  padding: 0 var(--sp-2);
+  color: var(--dim);
+}
+
+.modes__row {
+  display: flex;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.modes__btn {
+  flex: 1;
+  border: 1px solid var(--line);
+  padding: var(--sp-3) var(--sp-2);
+  color: var(--dim);
+  letter-spacing: 0;
+  transition:
+    background var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out);
+}
+
+.modes__btn[aria-checked='true'] {
+  background: var(--accent);
+  color: var(--carbon);
+  border-color: var(--accent);
+}
+
+.modes__note {
+  color: var(--dim);
+  min-height: 1.6em;
+}
+
+/* ============ ST-07 · DATA ============ */
+/* pit-wall board: continuous ruled table, columns flow — no card grid */
+.data {
+  columns: 2;
+  column-gap: clamp(2.5rem, 6vw, 6rem);
+  border-top: 1px solid var(--line);
+}
+
+.data__cell {
+  display: grid;
+  grid-template-columns: minmax(8rem, 11rem) 1fr;
+  gap: var(--sp-4);
+  align-items: baseline;
+  padding: var(--sp-3) var(--sp-1);
+  border-bottom: 1px solid var(--line-soft);
+  break-inside: avoid;
+}
+
+.data dt {
+  color: var(--dim);
+}
+
+.data dd {
+  margin: 0;
+  font-size: var(--fs-0);
+  font-weight: 560;
+}
+
+.data dd small {
+  color: var(--dim);
+  font-size: 0.8em;
+}
+
+/* ============ responsive refinements ============ */
+@media (max-width: 960px) {
+  .aero__grid,
+  .power__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aero__copy {
+    position: static;
+  }
+
+  .aero__detail {
+    margin-left: 0;
+    width: 82%;
+    justify-self: end;
+  }
+
+  .power__grid {
+    gap: var(--sp-7);
+  }
+
+  .data {
+    columns: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .cp__facts li {
+    grid-template-columns: 1fr;
+    gap: var(--sp-1);
+  }
+
+  .vel__marker {
+    width: 78vw;
+  }
+
+  .her__ticker {
+    position: static;
+    margin-bottom: var(--sp-4);
+  }
+
+  .her__photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .edition {
+    grid-template-columns: 1fr;
+    gap: var(--sp-1);
+  }
+
+  .hero__photo img {
+    object-position: 68% 78%;
+  }
+
+  .st__title {
+    max-width: 100%;
+  }
+}

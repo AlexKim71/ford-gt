@@ -1,0 +1,410 @@
+/* ============ Preloader ============ */
+.preloader {
+  display: none;
+}
+
+.js .preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  background: var(--carbon);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  padding: var(--sp-7) clamp(1.25rem, 4vw, 4rem);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.preloader__photo {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.preloader__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 82%;
+  opacity: 0.58;
+}
+
+.preloader__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--carbon) 84%, transparent), transparent 68%),
+    linear-gradient(0deg, var(--carbon), transparent 58%);
+}
+
+.preloader__panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.preloader__label {
+  color: var(--dim);
+}
+
+.preloader__count {
+  font-size: clamp(4rem, 14vw, 11rem);
+  line-height: 0.9;
+  color: var(--ink);
+}
+
+.preloader__count small {
+  font-size: var(--fs-0);
+  color: var(--scarlet);
+}
+
+.preloader__bar {
+  height: 2px;
+  background: color-mix(in oklab, var(--scarlet) 18%, transparent);
+  overflow: hidden;
+}
+
+.preloader__bar i {
+  display: block;
+  height: 100%;
+  background: var(--scarlet);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* ============ HUD header ============ */
+.hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-hud);
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) auto minmax(6rem, 1fr);
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) clamp(1.25rem, 4vw, 4rem);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--carbon) 82%, transparent), transparent);
+  transition:
+    background 360ms var(--ease-out),
+    color 240ms var(--ease-out);
+}
+
+.hud__brand {
+  color: var(--ink);
+}
+
+.hud__sep {
+  color: var(--accent);
+}
+
+.hud__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  background: color-mix(in oklab, var(--carbon) 58%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.hud__nav a {
+  position: relative;
+  display: block;
+  padding: 0.45rem 0.7rem;
+  color: var(--dim);
+  font-size: var(--fs--1);
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background 240ms var(--ease-out),
+    color 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+.hud__nav a::after {
+  content: '';
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.25rem;
+  height: 2px;
+  background: var(--scarlet);
+  opacity: 0;
+  transform: scaleX(0.45);
+  transform-origin: center;
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+
+.hud__nav a:hover,
+.hud__nav a:focus-visible {
+  background: color-mix(in oklab, var(--ink) 10%, transparent);
+  color: var(--ink);
+}
+
+.hud__nav a.is-active {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--scarlet) 14%, transparent);
+}
+
+.hud__nav a.is-active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.hud__years {
+  color: var(--dim);
+  justify-self: end;
+}
+
+@media (max-width: 900px) {
+  .hud {
+    grid-template-columns: 1fr auto;
+  }
+
+  .hud__nav {
+    justify-self: end;
+  }
+
+  .hud__years {
+    display: none;
+  }
+
+  .hud__nav a:nth-child(2),
+  .hud__nav a:nth-child(5),
+  .hud__nav a:nth-child(6) {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hud {
+    gap: var(--sp-2);
+    padding-block: var(--sp-3);
+  }
+
+  .hud__nav a {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hud__brand {
+    max-width: 8rem;
+  }
+
+  .hud__nav a:nth-child(4) {
+    display: none;
+  }
+}
+
+/* Inversion while the gulf station passes under fixed chrome */
+.hud,
+.hud__brand,
+.hud__sep,
+.hud__nav,
+.hud__nav a,
+.hud__years,
+.tach__read,
+.tach__needle {
+  transition:
+    color var(--t-fast) linear,
+    background var(--t-fast) linear;
+}
+
+.hud.is-inverted {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--gulf) 88%, transparent), transparent);
+}
+
+.hud.is-inverted .hud__brand,
+.hud.is-inverted .hud__sep,
+.hud.is-inverted .hud__nav a,
+.hud.is-inverted .hud__years {
+  color: var(--gulf-deep);
+}
+
+.hud.is-inverted .hud__nav {
+  border-color: color-mix(in oklab, var(--gulf-deep) 22%, transparent);
+  background: color-mix(in oklab, var(--gulf) 72%, transparent);
+}
+
+.hud.is-inverted .hud__nav a:hover,
+.hud.is-inverted .hud__nav a:focus-visible {
+  background: color-mix(in oklab, var(--gulf-deep) 12%, transparent);
+}
+
+.hud.is-inverted .hud__nav a.is-active {
+  color: var(--gulf-deep);
+  background: color-mix(in oklab, var(--gulf-deep) 12%, transparent);
+}
+
+.hud.is-inverted .hud__nav a::after {
+  background: var(--gulf-deep);
+}
+
+.tach.is-inverted .tach__read {
+  color: var(--gulf-deep);
+}
+
+.tach.is-inverted .tach__needle {
+  background: var(--gulf-deep);
+  box-shadow: none;
+}
+
+.tach.is-inverted .tach__bar {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--gulf-deep) 35%, transparent) 0 72%,
+    color-mix(in oklab, var(--gulf) 65%, transparent) 72% 90%,
+    color-mix(in oklab, var(--gulf-deep) 70%, transparent) 90% 100%
+  );
+}
+
+/* ============ Footer ============ */
+.foot {
+  position: relative;
+  z-index: var(--z-content);
+  border-top: 1px solid var(--line-soft);
+  padding: var(--sp-8) clamp(1.25rem, 4vw, 4rem) calc(var(--sp-8) + 3.5rem);
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.foot__line {
+  font-size: var(--fs-3);
+  max-width: 18ch;
+}
+
+.foot__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+}
+
+.foot__egg {
+  color: var(--scarlet);
+}
+
+.foot__credits {
+  color: var(--dim);
+  font-size: var(--fs--1);
+  line-height: 1.7;
+  max-width: 65ch;
+}
+
+/* ============ Tach (scroll progress) ============ */
+.tach {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-tach);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: 0 clamp(1.25rem, 4vw, 4rem) var(--sp-3);
+  pointer-events: none;
+}
+
+.tach__bar {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--ink) 22%, transparent) 0 72%,
+    color-mix(in oklab, var(--dim) 42%, transparent) 72% 90%,
+    color-mix(in oklab, var(--scarlet) 50%, transparent) 90% 100%
+  );
+}
+
+.tach__needle {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2px;
+  height: 14px;
+  background: var(--ink);
+  transform: translate(-1px, -50%);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.tach__read {
+  color: var(--dim);
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+}
+
+.tach__read .num {
+  min-width: 7ch;
+  text-align: right;
+}
+
+/* Current tunnel segment in the tach readout. */
+.tach__station {
+  color: color-mix(in oklab, var(--dim) 75%, transparent);
+  letter-spacing: 0;
+}
+
+@media (max-width: 640px) {
+  .tach__station {
+    display: none;
+  }
+}
+
+/* launch control: held Space pushes the tach into the red */
+.tach.is-rev .tach__needle {
+  background: var(--scarlet);
+  box-shadow: 0 0 14px var(--scarlet);
+  animation: tach-tremble 90ms linear infinite;
+}
+
+.tach.is-rev .tach__read {
+  color: var(--scarlet);
+}
+
+@keyframes tach-tremble {
+  0% {
+    transform: translate(-1px, -50%);
+  }
+  50% {
+    transform: translate(-1px, calc(-50% - 2px));
+  }
+  100% {
+    transform: translate(-1px, -50%);
+  }
+}
+
+/* ============ Probe cursor ============ */
+.cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+}
+
+.has-cursor body,
+.has-cursor a,
+.has-cursor button {
+  cursor: none;
+}
+
+/* ============ V-Max: chrome goes quiet ============ */
+:root[data-mode='vmax'] .hud,
+:root[data-mode='vmax'] .tach {
+  opacity: 0.35;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+:root[data-mode='vmax'] .st-velocity.is-active .vel__marquee {
+  animation-play-state: paused;
+}

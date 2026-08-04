@@ -1,0 +1,138 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--carbon);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-0);
+  line-height: 1.65; /* light-on-dark: +0.05 breathing room */
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+canvas,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  background: var(--scarlet);
+  color: var(--carbon);
+}
+
+:focus-visible {
+  outline: 2px solid var(--scarlet);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  line-height: 1.02;
+}
+
+p {
+  max-width: var(--prose-max);
+  text-wrap: pretty;
+}
+
+/* Scrollbar hidden — the tach (bottom) is the progress affordance */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---- Voices ---- */
+.display {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 850;
+  letter-spacing: 0;
+  line-height: 0.92;
+}
+
+.mono {
+  font-family: var(--font-display);
+  font-size: var(--fs--1);
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Decorative layers never intercept input */
+[aria-hidden='true'] {
+  user-select: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--sp-3);
+  left: var(--sp-3);
+  z-index: calc(var(--z-preloader) + 2);
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--scarlet);
+  color: var(--carbon);
+  font-family: var(--font-display);
+  font-size: var(--fs--1);
+  letter-spacing: 0;
+  text-decoration: none;
+  transform: translateY(-300%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
