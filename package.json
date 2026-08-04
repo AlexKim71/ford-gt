@@ -1,6 +1,5 @@
 {
-  "name": "forg-gt-gen2",
-  "private": true,
+  "name": "ford-gt",
   "version": "0.1.0",
   "type": "module",
   "scripts": {

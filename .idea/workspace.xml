@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a1711415-b32f-4209-9bca-9cd6a1f31a19" name="Changes" comment="" />
+    <list default="true" id="a1711415-b32f-4209-9bca-9cd6a1f31a19" name="Changes" comment="feat: implement 2D canvas wind effect for hero section&#10;&#10;Added `src/fx/wind.ts` which provides a highly optimized, no-WebGL wind &#10;tunnel animation. The streaks dynamically respond to scroll velocity via &#10;GSAP, include performance optimizations (IntersectionObserver, DPR cap), &#10;and respect reduced motion preferences." />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -77,5 +77,9 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="feat: implement 2D canvas wind effect for hero section&#10;&#10;Added `src/fx/wind.ts` which provides a highly optimized, no-WebGL wind &#10;tunnel animation. The streaks dynamically respond to scroll velocity via &#10;GSAP, include performance optimizations (IntersectionObserver, DPR cap), &#10;and respect reduced motion preferences." />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: implement 2D canvas wind effect for hero section&#10;&#10;Added `src/fx/wind.ts` which provides a highly optimized, no-WebGL wind &#10;tunnel animation. The streaks dynamically respond to scroll velocity via &#10;GSAP, include performance optimizations (IntersectionObserver, DPR cap), &#10;and respect reduced motion preferences." />
   </component>
 </project>
