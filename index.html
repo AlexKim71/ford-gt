@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORD GT — GEN 2 · Born From Air</title>
+  <meta name="description" content="An immersive wind-tunnel showcase of the second-generation Ford GT. Air doesn't go around it. It goes through it." />
+  <meta name="theme-color" content="#0B0C0E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0C0E'/%3E%3Cpath d='M2 20 L12 20 Q17 12 24 13 L30 14 L30 17 Q22 15 16 20 L30 20 L30 22 L2 22 Z' fill='%23F23A24'/%3E%3Crect x='2' y='24' width='20' height='2' fill='%23EDEAE4'/%3E%3Crect x='22' y='24' width='5' height='2' fill='%23F7A600'/%3E%3Crect x='27' y='24' width='3' height='2' fill='%23F23A24'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="/img/hero-gt67.jpg" fetchpriority="high" />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <figure class="preloader__photo">
+      <img src="/img/hero-gt67.jpg" alt="" width="1920" height="997" decoding="async" />
+    </figure>
+    <div class="preloader__panel">
+      <p class="preloader__label mono">Wind tunnel // calibrating</p>
+      <p class="preloader__count num"><span class="display" id="preCount">0</span><small class="mono"> mph</small></p>
+      <div class="preloader__bar"><i id="preBar"></i></div>
+    </div>
+  </div>
+
+  <header class="hud" id="hud">
+    <p class="hud__brand mono">Ford GT <span class="hud__sep" aria-hidden="true">///</span> Gen II</p>
+    <nav class="hud__nav" aria-label="Section navigation">
+      <a href="#st-aero">Aero</a>
+      <a href="#st-power">Power</a>
+      <a href="#st-velocity">Speed</a>
+      <a href="#st-heritage">Heritage</a>
+      <a href="#st-cockpit">Cockpit</a>
+      <a href="#st-data">Specs</a>
+    </nav>
+    <span class="mono num hud__years">2016–2022</span>
+  </header>
+
+  <main id="main">
+
+    <!-- ST-01 · HERO -->
+    <section class="st st-hero" id="st-hero" data-station="ST-01 · Intake" aria-labelledby="hero-title">
+      <figure class="hero__photo" aria-hidden="false">
+        <img
+          src="/img/hero-gt67.jpg"
+          alt="Second-generation Ford GT in ’67 Heritage livery — red, white roundel number 1 — on a black show floor"
+          width="1920" height="997"
+          fetchpriority="high"
+          decoding="async" />
+      </figure>
+      <canvas class="hero__wind" id="heroWind" aria-hidden="true"></canvas>
+
+      <div class="hero__copy">
+        <h1 class="hero__wordmark" id="hero-title">
+          <span class="hero__mask"><span class="display hero__line">Ford GT</span></span>
+          <span class="hero__mask"><span class="display hero__line hero__line--ghost">Born</span></span>
+          <span class="hero__mask"><span class="display hero__line hero__line--ghost">from air</span></span>
+        </h1>
+        <p class="hero__sub">
+          <strong>Air doesn't go around it. It goes through it.</strong>
+          The second-generation GT: 647 horsepower drafted into the shape of the wind,
+          then sent back to Le Mans to settle a fifty-year-old score.
+        </p>
+        <p class="hero__cue mono" aria-hidden="true">Scroll to accelerate <span class="hero__cue-arrow">↓</span></p>
+      </div>
+    </section>
+
+    <!-- ST-02 · AEROBODY -->
+    <section class="st st-aero" id="st-aero" data-station="ST-02 · Aerobody" aria-labelledby="aero-title">
+      <div class="aero__grid">
+        <div class="aero__copy">
+          <h2 class="display st__title" id="aero-title">Every surface negotiates with the wind</h2>
+          <p class="st__lede">
+            The buttresses don't block the air; they invite it through. Twin channels run
+            between the canopy and the rear haunches, feeding the wing, while the keeled
+            fuselage splits the flow underneath.
+          </p>
+          <ul class="callouts" role="list">
+            <li class="callout">
+              <span class="callout__rule" aria-hidden="true"></span>
+              <h3 class="callout__label mono">Keel fuselage</h3>
+              <p class="callout__body">The cabin tapers to a teardrop; the mass rides in a narrow keel slung between the wheels.</p>
+            </li>
+            <li class="callout">
+              <span class="callout__rule" aria-hidden="true"></span>
+              <h3 class="callout__label mono">Flying buttresses</h3>
+              <p class="callout__body">Air passes through the body, not around it: pressure recovered, rear axle pinned.</p>
+            </li>
+            <li class="callout">
+              <span class="callout__rule" aria-hidden="true"></span>
+              <h3 class="callout__label mono">Active wing · Gurney flap</h3>
+              <p class="callout__body">Rises, tilts and air-brakes on its own judgement. In Track mode it simply stays out.</p>
+            </li>
+          </ul>
+          <p class="datachip mono num">Ride height 4.7″ → 2.8″ in Track mode</p>
+        </div>
+
+        <div class="aero__media">
+          <figure class="aero__photo reveal">
+            <img
+              src="/img/aero-rear.jpg"
+              alt="Ford GT seen dead-on from the rear: round tail lamps lit, flying buttresses framing the exposed wing"
+              width="1920" height="1280"
+              loading="lazy" decoding="async" />
+            <figcaption class="mono">Rear station — both channels visible</figcaption>
+          </figure>
+          <figure class="aero__detail reveal">
+            <img
+              src="/img/detail-lamp.jpg"
+              alt="Macro of the GT's headlamp: a lit signature strip wrapped around twin projector bricks"
+              width="1920" height="1280"
+              loading="lazy" decoding="async" />
+            <figcaption class="mono">Surface detail · lamp housing</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ST-03 · POWERPLANT -->
+    <section class="st st-power" id="st-power" data-station="ST-03 · Powerplant" aria-labelledby="power-title">
+      <div class="power__grid">
+        <div class="power__copy">
+          <h2 class="display st__title" id="power-title">Six cylinders of heresy</h2>
+          <p class="st__lede">They said a supercar needs twelve cylinders. Le Mans disagreed.</p>
+
+          <p class="power__figure num" aria-label="647 horsepower">
+            <span class="power__digits display" aria-hidden="true">
+              <span class="odo__col" data-digit="6">6</span><span class="odo__col" data-digit="4">4</span><span class="odo__col" data-digit="7">7</span>
+            </span>
+            <span class="power__unit mono">hp<small class="power__note">660 from MY2020</small></span>
+          </p>
+
+          <p class="power__spec mono num">3.5 L twin-turbo EcoBoost V6&ensp;·&ensp;550 lb-ft @ 5,900 rpm&ensp;·&ensp;7-speed Getrag DCT</p>
+        </div>
+
+        <figure class="power__photo reveal">
+          <img
+            src="/img/power-engine.jpg"
+            alt="The EcoBoost V6 visible through the GT's rear hatch glass, buttresses sweeping past on both sides"
+            width="1920" height="1280"
+            loading="lazy" decoding="async" />
+          <figcaption class="mono">V6 under glass · the buttresses feed it</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ST-04 · VELOCITY -->
+    <section class="st st-velocity" id="st-velocity" data-station="ST-04 · Velocity" aria-labelledby="vel-title">
+      <h2 class="visually-hidden" id="vel-title">Velocity — acceleration and top speed</h2>
+      <figure class="vel__photo" aria-hidden="true">
+        <img
+          src="/img/velocity-sebring.jpg"
+          alt=""
+          width="1920" height="1280"
+          loading="lazy" decoding="async" />
+      </figure>
+      <p class="vel__marquee mono num" aria-hidden="true">216 mph /// 647 hp /// 3.0 s /// Le Mans ’66 → ’16 /// 216 mph /// 647 hp /// 3.0 s /// Le Mans ’66 → ’16 ///</p>
+      <div class="vel__viewport">
+        <div class="vel__track">
+          <article class="vel__marker">
+            <p class="vel__value display num">3.0<small>s</small></p>
+            <h3 class="vel__label mono">0–60 mph</h3>
+            <p class="vel__note">Both turbos lit, all four contact patches loaded.</p>
+          </article>
+          <article class="vel__marker">
+            <p class="vel__value display num">10.8<small>s</small></p>
+            <h3 class="vel__label mono">¼ mile · 134 mph trap</h3>
+            <p class="vel__note">The shove doesn't taper. It re-arrives with every gear.</p>
+          </article>
+          <article class="vel__marker vel__marker--vmax">
+            <p class="vel__value display num">216</p>
+            <h3 class="vel__label mono">mph · Vmax</h3>
+            <p class="vel__note">The fastest production Ford ever built. Wing down, vents shut, one job.</p>
+          </article>
+        </div>
+      </div>
+      <p class="vel__marquee vel__marquee--rev mono num" aria-hidden="true">348 km/h /// wing stowed /// drag mode /// vmax /// 348 km/h /// wing stowed /// drag mode /// vmax ///</p>
+    </section>
+
+    <!-- ST-05 · HERITAGE (gulf inversion) -->
+    <section class="st st-heritage" id="st-heritage" data-station="ST-05 · Heritage" data-theme="gulf" aria-labelledby="her-title">
+      <p class="her__ticker display num" aria-hidden="true"><span id="herYear">1966</span></p>
+      <div class="st__inner">
+        <h2 class="display st__title" id="her-title">Fifty years between checkered flags</h2>
+
+        <figure class="her__photo reveal">
+          <img
+            src="/img/heritage-gt40.jpg"
+            alt="A Gulf-liveried second-generation Ford GT parked beside an original 1968 GT40 — powder blue, marigold stripe, fifty years apart"
+            width="1920" height="1208"
+            loading="lazy" decoding="async" />
+          <figcaption class="mono">Gulf blue, twice · GT40 ’68 meets GT ’18</figcaption>
+        </figure>
+
+        <div class="her__split">
+          <article class="her__era">
+            <h3 class="her__year display num">’66</h3>
+            <p>The GT40 sweeps Le Mans 1-2-3. Ferrari never saw it coming. Then it happened again in ’67, ’68 and ’69.</p>
+          </article>
+          <article class="her__era">
+            <h3 class="her__year display num">’16</h3>
+            <p>Fifty years later, to the weekend, the GT returns and takes LM GTE Pro: car #68, Hand · Müller · Bourdais.</p>
+            <figure class="her__inset reveal">
+              <img
+                src="/img/heritage-lemans.jpg"
+                alt="The number 68 Ford GT race car at speed on the Le Mans circuit, red-white-blue works livery"
+                width="1920" height="1277"
+                loading="lazy" decoding="async" />
+              <figcaption class="mono">#68 · Circuit de la Sarthe, 2016</figcaption>
+            </figure>
+          </article>
+        </div>
+
+        <p class="her__punch display">Some grudges age well.</p>
+
+        <h3 class="her__subhead display">The logbook</h3>
+        <ul class="editions" role="list">
+          <li class="edition"><span class="edition__name mono">’66 Heritage</span><span class="edition__note">Black + silver, tribute to the first win.</span></li>
+          <li class="edition edition--gulf"><span class="edition__name mono">Gulf ’68–’69</span><span class="edition__note">Powder blue, marigold stripe, #9. The livery this whole page answers to.</span></li>
+          <li class="edition"><span class="edition__name mono">Alan Mann</span><span class="edition__note">Red-and-gold lightweight experiments.</span></li>
+          <li class="edition"><span class="edition__name mono">Holman Moody</span><span class="edition__note">Honouring the ’66 P3 crew.</span></li>
+          <li class="edition"><span class="edition__name mono">Liquid Carbon</span><span class="edition__note">No paint. Just the weave, lacquered.</span></li>
+          <li class="edition"><span class="edition__name mono">Competition</span><span class="edition__note">Ballast out, downforce in.</span></li>
+          <li class="edition"><span class="edition__name mono">Mk II</span><span class="edition__note">Track-only, 700 hp, no rulebook.</span></li>
+          <li class="edition"><span class="edition__name mono">Mk IV</span><span class="edition__note">The last one built. $1.7 M, still sold out.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ST-06 · COCKPIT -->
+    <section class="st st-cockpit" id="st-cockpit" data-station="ST-06 · Cockpit" aria-labelledby="cp-title">
+      <div class="st__inner cp__frame">
+        <h2 class="display st__title" id="cp-title">Fighter jet protocol</h2>
+        <p class="st__lede">
+          The seat is bolted straight to the monocoque. You don't adjust to this car.
+          It adjusts to you: pedals and wheel travel to the driver, and the world arrives
+          through a canopy of Gorilla Glass.
+        </p>
+        <ul class="cp__facts" role="list">
+          <li><span class="mono cp__fact-label">Seat</span> Fixed carbon shell; the control column comes to you</li>
+          <li><span class="mono cp__fact-label">Canopy</span> Gorilla Glass windshield by Corning</li>
+          <li><span class="mono cp__fact-label">Cluster</span> Digital dash re-arms itself with every mode</li>
+        </ul>
+
+        <fieldset class="modes" id="modeSwitch">
+          <legend class="mono">Drive mode</legend>
+          <div class="modes__row" role="radiogroup" aria-label="Drive mode">
+            <button type="button" class="modes__btn mono" role="radio" data-magnetic aria-checked="true" data-mode="comfort">Comfort</button>
+            <button type="button" class="modes__btn mono" role="radio" data-magnetic aria-checked="false" data-mode="track">Track</button>
+            <button type="button" class="modes__btn mono" role="radio" data-magnetic aria-checked="false" data-mode="vmax">V-Max</button>
+          </div>
+          <p class="modes__note mono" id="modeNote" aria-live="polite">Ride height 4.7″ · wing stowed · gulf calm</p>
+        </fieldset>
+      </div>
+    </section>
+
+    <!-- ST-07 · DATA -->
+    <section class="st st-data" id="st-data" data-station="ST-07 · Pit wall" aria-labelledby="data-title">
+      <div class="st__inner">
+        <h2 class="display st__title" id="data-title">Pit wall</h2>
+        <dl class="data">
+          <div class="data__cell"><dt class="mono">Engine</dt><dd>3.5 L twin-turbo EcoBoost V6</dd></div>
+          <div class="data__cell"><dt class="mono">Output</dt><dd class="num">647 hp <small>(660 from MY2020)</small></dd></div>
+          <div class="data__cell"><dt class="mono">Torque</dt><dd class="num">550 lb-ft @ 5,900 rpm</dd></div>
+          <div class="data__cell"><dt class="mono">Gearbox</dt><dd>7-speed Getrag DCT</dd></div>
+          <div class="data__cell"><dt class="mono">0–60 mph</dt><dd class="num">3.0 s</dd></div>
+          <div class="data__cell"><dt class="mono">¼ mile</dt><dd class="num">10.8 s @ 134 mph</dd></div>
+          <div class="data__cell"><dt class="mono">Top speed</dt><dd class="num">216 mph · 348 km/h</dd></div>
+          <div class="data__cell"><dt class="mono">Kerb weight</dt><dd class="num">3,354 lb · 1,521 kg</dd></div>
+          <div class="data__cell"><dt class="mono">Structure</dt><dd>Carbon monocoque, aluminium subframes</dd></div>
+          <div class="data__cell"><dt class="mono">Suspension</dt><dd>Pushrod, adjustable hydraulics</dd></div>
+          <div class="data__cell"><dt class="mono">Doors</dt><dd>Butterfly</dd></div>
+          <div class="data__cell"><dt class="mono">Windshield</dt><dd>Gorilla Glass by Corning</dd></div>
+          <div class="data__cell"><dt class="mono">Production</dt><dd class="num">1,350 units · XII 2016 – XII 2022</dd></div>
+          <div class="data__cell"><dt class="mono">Assembly</dt><dd>Multimatic · Markham, Ontario</dd></div>
+          <div class="data__cell"><dt class="mono">Purchase</dt><dd>By application only</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__line display">The tunnel never really shuts down.</p>
+    <div class="foot__meta">
+      <p class="mono foot__egg" aria-hidden="true">[ Hold Space ] launch control</p>
+      <p class="foot__credits">
+        Unofficial tribute, not affiliated with Ford Motor Company.<br />
+        Photography: <a href="https://commons.wikimedia.org/wiki/File:Ford_GT_--_2018_North_American_International_Auto_Show_in_Detroit_(40359077335).jpg" rel="external noopener">Joe Ross</a> (CC BY-SA 2.0),
+        <a href="https://commons.wikimedia.org/wiki/File:Ford_GT_2018_and_Ford_GT_1968_at_Legendy_2019_in_Prague_(cropped).jpg" rel="external noopener">Jiří Sedláček</a> (CC BY-SA 4.0),
+        <a href="https://commons.wikimedia.org/wiki/File:Ford_Chip_Ganassi_Team_USA%27s_Ford_GT_EcoBoost_Driven_by_Joey_Hand,_Dirk_Muller_and_Sebastien_Bourdais_(30620681652).jpg" rel="external noopener">David Merrett</a> (CC BY 2.0),
+        <a href="https://commons.wikimedia.org/wiki/File:2018_12_Hours_of_Sebring,_Ford_Nr._66.jpg" rel="external noopener">Patrick Smith</a> (CC BY 2.0) — via Wikimedia Commons.<br />
+        Built with GSAP &amp; Lenis · Type: Archivo + B612 Mono (OFL)
+      </p>
+    </div>
+  </footer>
+
+  <div class="tach" id="tach" aria-hidden="true">
+    <div class="tach__bar">
+      <span class="tach__needle" id="tachNeedle"></span>
+    </div>
+    <p class="tach__read mono"><span class="tach__station" id="tachStation">ST-01 · Intake</span><span class="num"><span id="tachMph">0</span> mph</span></p>
+  </div>
+</body>
+</html>
