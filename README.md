@@ -1,4 +1,4 @@
-![Ford GT Hero](public\Ford-DT-header.gif)
+![Ford GT Hero](public/ford-gt-banner.jpg)
 
 # Ford GT — GEN 2 · Born From Air
 
@@ -14,6 +14,8 @@ An interactive wind‑tunnel showcase of the second‑generation Ford GT. The pa
   - [🚀 Usage](#-usage)
   - [📁 Project structure (detailed)](#-project-structure-detailed)
   - [🔧 Development notes](#-development-notes)
+  - [⚠️ Disclaimer](#️-disclaimer)
+  - [🤝 Contributing](#-contributing)
   - [🙏 Credits](#-credits)
   - [👤 Contributors](#-contributors)
   - [📄 License](#-license)
