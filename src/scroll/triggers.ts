@@ -45,6 +45,6 @@ export function initTriggers(lenis: Lenis | null): void {
       return () => {
         // matchMedia reverts triggers/tweens it created
       };
-    },
+    }
   );
 }

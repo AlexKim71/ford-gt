@@ -2,7 +2,15 @@ import gsap from 'gsap';
 import type Lenis from 'lenis';
 import { prefersReducedMotion } from '../scroll/smooth';
 
-const STATIONS = ['#st-hero', '#st-aero', '#st-power', '#st-velocity', '#st-heritage', '#st-cockpit', '#st-data'];
+const STATIONS = [
+  '#st-hero',
+  '#st-aero',
+  '#st-power',
+  '#st-velocity',
+  '#st-heritage',
+  '#st-cockpit',
+  '#st-data',
+];
 
 function nextStation(): string | null {
   for (const sel of STATIONS) {
@@ -25,7 +33,11 @@ export function initEggs(lenis: Lenis | null): void {
     const el = document.activeElement;
     return (
       el instanceof HTMLElement &&
-      (el.tagName === 'BUTTON' || el.tagName === 'A' || el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)
+      (el.tagName === 'BUTTON' ||
+        el.tagName === 'A' ||
+        el.tagName === 'INPUT' ||
+        el.tagName === 'TEXTAREA' ||
+        el.isContentEditable)
     );
   };
 

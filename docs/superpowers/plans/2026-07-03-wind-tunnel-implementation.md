@@ -11,6 +11,7 @@
 **Контекст для виконавця:** прочитай `SPEC.md` (сторіборд §4, факти §8), `PRODUCT.md` (принципи), `DESIGN.md` (токени). Копірайт секцій — зі SPEC §4, цифри — ТІЛЬКИ зі SPEC §8.
 
 **Рішення, зафіксовані до старту:**
+
 1. **Авто — процедурне** (сплайн профілю + superellipse-перерізи + семплінг оболонки), без зовнішньої glTF: нуль ліцензійного ризику, повний контроль стилю. Якщо на чекпоінті M2 силует «не читається» — тоді CC-модель як джерело точок (ескалація до юзера).
 2. **HUD-шрифт B612 Mono** (Airbus cockpit), не Space Mono — той у reflex-reject списку AI-дефолтів (див. DESIGN.md).
 3. **Heritage без фото у v1** — типографіка + вектор лівреї; фото-слоти опційно після пінга юзера.
@@ -55,18 +56,28 @@ forg-gt-gen2/
 ```ts
 // gl/stage.ts
 export interface Stage {
-  scene: THREE.Scene; camera: THREE.PerspectiveCamera;
+  scene: THREE.Scene;
+  camera: THREE.PerspectiveCamera;
   onFrame(cb: (dt: number, elapsed: number) => void): void;
-  setVelocity(v: number): void;            // 0..1 → post CA/vignette
+  setVelocity(v: number): void; // 0..1 → post CA/vignette
   rig: { goTo(key: StationKey, progress: number): void }; // лерп камери
 }
 // gl/carPoints.ts  (чистий, без three)
-export type Region = 0|1|2|3|4;            // 0 hull, 1 canopy, 2 wheelF, 3 wheelR, 4 wing
-export interface CarCloud { positions: Float32Array; regions: Uint8Array; seeds: Float32Array; count: number; }
+export type Region = 0 | 1 | 2 | 3 | 4; // 0 hull, 1 canopy, 2 wheelF, 3 wheelR, 4 wing
+export interface CarCloud {
+  positions: Float32Array;
+  regions: Uint8Array;
+  seeds: Float32Array;
+  count: number;
+}
 export function buildCarCloud(count: number, rand?: () => number): CarCloud;
 // ui/modes.ts
-export type DriveMode = 'comfort'|'track'|'vmax';
-export const modes: { readonly current: DriveMode; set(m: DriveMode): void; on(fn: (m: DriveMode) => void): () => void };
+export type DriveMode = 'comfort' | 'track' | 'vmax';
+export const modes: {
+  readonly current: DriveMode;
+  set(m: DriveMode): void;
+  on(fn: (m: DriveMode) => void): () => void;
+};
 // ui/tach.ts
 export function mphFor(progress: number): number; // clamp01 → 0..216 int
 ```
@@ -84,8 +95,15 @@ export function mphFor(progress: number): number; // clamp01 → 0..216 int
 ```jsonc
 // package.json
 {
-  "name": "forg-gt-gen2", "private": true, "type": "module",
-  "scripts": { "dev": "vite", "build": "tsc --noEmit && vite build", "preview": "vite preview", "test": "vitest run" }
+  "name": "forg-gt-gen2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+  },
 }
 ```
 
@@ -97,6 +115,7 @@ export default defineConfig({ base: './', plugins: [glsl()] });
 ```
 
 tsconfig: `strict: true`, `target: ES2022`, `module: ESNext`, `moduleResolution: bundler`, `noEmit: true`.
+
 - [ ] **1.2** `npm i three gsap lenis` та `npm i -D vite typescript vite-plugin-glsl @types/three vitest`
 - [ ] **1.3** `.gitignore`: `node_modules/`, `dist/`. `git init`; якщо `git config user.name` порожній — виставити локально. Перший комміт: SPEC.md, PRODUCT.md, DESIGN.md, план, скаффолд. `git commit -m "chore: scaffold vite+ts, commit approved spec"`
 - [ ] **1.4** Verify: `npm run dev` стартує, порожня сторінка без помилок у консолі.
@@ -185,10 +204,14 @@ it('exact count & buffer sizes', () => {
   expect(cloud.positions.length).toBe(30_000);
   expect(cloud.regions.length).toBe(10_000);
 });
-it('fits normalized bounds (len≈3.6 units, x∈[-1.8,1.8])', () => { /* min/max по осях */ });
+it('fits normalized bounds (len≈3.6 units, x∈[-1.8,1.8])', () => {
+  /* min/max по осях */
+});
 it('has all regions incl. wheels and wing', () =>
-  expect(new Set(cloud.regions)).toEqual(new Set([0,1,2,3,4])));
-it('deterministic with same seed', () => { /* два виклики з mulberry(42) побайтово рівні */ });
+  expect(new Set(cloud.regions)).toEqual(new Set([0, 1, 2, 3, 4])));
+it('deterministic with same seed', () => {
+  /* два виклики з mulberry(42) побайтово рівні */
+});
 ```
 
 - [ ] **7.2** FAIL → реалізація `carPoints.ts` (чистий TS): профіль GT — top/bottom полілінії `[x,y][]` (~14 точок кожна, налаштовуються на око), `hullHalfWidth(x)` і `canopyHalfWidth(x)` — плановий вид; перерізи superellipse (n≈2.5), семплінг оболонки (периметр + jitter усередину 4%); колеса — кільця в x-y при |z|=track (15% точок, регіони 2/3); крило — тонкий брусок над хвостом (регіон 4, 2% точок); канопа окремим об'ємом (регіон 1) — проміжок між канопою і зовнішніми стегнами читається як контрфорсні канали. → PASS.
@@ -213,6 +236,7 @@ gl_PointSize = uSize * (uDPR / -mvPosition.z);
 ```
 
 `car.frag`: м'яка кругла точка (smoothstep по gl_PointCoord), колір mix(gulf→ink по aSeed) + marigold для aRegion==4 при uWing>0; additive НЕ використовувати (буде каша на світлому), normal blending + alpha.
+
 - [ ] **8.2** `flowfield.ts`: 10k точок, seed-атрибути; vert: `x = mod(seed.x + uTime*speed, span) - span/2`, y/z дрейф curl; alpha ~ speed; за авто — обтікання не симулюємо (ambient шар).
 - [ ] **8.3** `preloader.ts`: оверлей `z-preloader`, B612-лічильник 0→216 (gsap, 1.4s, snap int), гейт `Promise.all([document.fonts.ready, stageReady])`, min 900ms/max 2500ms, клік = скіп; завершення: оверлей fade, `uMorph` 0→1 (2s, expo.out), whoosh-хук (звук пізніше). RM: без лічильника-анімації — одразу число 216, морф миттєвий (`uMorph=1`).
 - [ ] **8.4** Verify: перше завантаження — лічильник → частинки конденсуються в GT; 60fps при 50k+10k точок; RM — статичне авто без морфу.
@@ -274,9 +298,11 @@ gl_PointSize = uSize * (uDPR / -mvPosition.z);
 import { modes } from '../ui/modes';
 it('notifies subscribers once per change and honors unsubscribe', () => {
   const seen: string[] = [];
-  const off = modes.on(m => seen.push(m));
-  modes.set('track'); modes.set('track'); // дедуп
-  off(); modes.set('vmax');
+  const off = modes.on((m) => seen.push(m));
+  modes.set('track');
+  modes.set('track'); // дедуп
+  off();
+  modes.set('vmax');
   expect(seen).toEqual(['track']);
   expect(modes.current).toBe('vmax');
 });

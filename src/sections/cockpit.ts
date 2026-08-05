@@ -4,7 +4,7 @@ import { modes, type DriveMode } from '../ui/modes';
 import { MODE_NOTES } from '../content';
 
 /** POV framing + facts reveal + the mode switch UI. Page-wide reactions to a
-*  mode change state subscribes in main.ts. */
+ *  mode change state subscribes in main.ts. */
 export function initCockpit(_mobile: boolean): void {
   const section = document.getElementById('st-cockpit');
   if (!section) return;

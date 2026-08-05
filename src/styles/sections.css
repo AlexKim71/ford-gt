@@ -102,8 +102,18 @@ figure.reveal img {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, color-mix(in oklab, var(--carbon) 86%, transparent) 0%, color-mix(in oklab, var(--carbon) 24%, transparent) 42%, transparent 76%),
-    linear-gradient(0deg, color-mix(in oklab, var(--carbon) 36%, transparent) 0%, color-mix(in oklab, var(--carbon) 24%, transparent) 22%, transparent 50%),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--carbon) 86%, transparent) 0%,
+      color-mix(in oklab, var(--carbon) 24%, transparent) 42%,
+      transparent 76%
+    ),
+    linear-gradient(
+      0deg,
+      color-mix(in oklab, var(--carbon) 36%, transparent) 0%,
+      color-mix(in oklab, var(--carbon) 24%, transparent) 22%,
+      transparent 50%
+    ),
     linear-gradient(180deg, color-mix(in oklab, var(--carbon) 48%, transparent) 0%, transparent 26%);
 }
 
@@ -378,7 +388,13 @@ figure.reveal img {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, var(--carbon) 0%, color-mix(in oklab, var(--carbon) 88%, transparent) 30%, color-mix(in oklab, var(--carbon) 90%, transparent) 72%, var(--carbon) 100%),
+    linear-gradient(
+      180deg,
+      var(--carbon) 0%,
+      color-mix(in oklab, var(--carbon) 88%, transparent) 30%,
+      color-mix(in oklab, var(--carbon) 90%, transparent) 72%,
+      var(--carbon) 100%
+    ),
     color-mix(in oklab, var(--carbon) 78%, transparent);
 }
 

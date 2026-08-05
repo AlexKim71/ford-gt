@@ -44,7 +44,7 @@ export function initCursor(): void {
       const el = (e.target as Element | null)?.closest?.('[data-magnetic]');
       magnet = el instanceof HTMLElement ? el : null;
     },
-    { passive: true },
+    { passive: true }
   );
 
   const smoke = 'rgba(237, 234, 228,';

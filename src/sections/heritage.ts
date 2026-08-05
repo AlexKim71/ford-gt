@@ -34,7 +34,11 @@ export function initHeritage(mobile: boolean): void {
     stagger: 0.12,
     duration: 0.6,
     ease: 'power2.out',
-    scrollTrigger: { trigger: '.her__split', start: 'top 75%', toggleActions: 'play none none reverse' },
+    scrollTrigger: {
+      trigger: '.her__split',
+      start: 'top 75%',
+      toggleActions: 'play none none reverse',
+    },
   });
 
   /* ---- logbook rows write themselves in ---- */

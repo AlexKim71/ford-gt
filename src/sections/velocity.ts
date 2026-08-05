@@ -25,7 +25,7 @@ export function initVelocity(mobile: boolean): void {
         xPercent: -3,
         ease: 'none',
         scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.5 },
-      },
+      }
     );
   }
 

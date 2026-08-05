@@ -23,31 +23,39 @@ An interactive wind‑tunnel showcase of the second‑generation Ford GT. The pa
 ## 🛠️ Tech Stack
 
 **Language & Markup**
+
 - TypeScript — statically typed, compiled via `tsc --noEmit` before every build
 - HTML5 — semantic markup with `data-station` attributes driving scroll choreography
 
 **Bundler & Dev Server**
+
 - Vite — lightning-fast dev server with HMR; production build with tree-shaking and asset hashing
 
 **Animation**
+
 - GSAP 3 — timeline-based reveal sequencing, scroll-driven animations, and per-section choreography
 
 **Smooth Scroll**
+
 - Lenis — momentum-based smooth scrolling; disabled automatically when `prefers-reduced-motion` is set
 
 **Canvas Effects**
+
 - 2D Canvas API — custom wind-streak layer (`src/fx/wind.ts`); reacts to scroll velocity; `devicePixelRatio` capped to protect weaker GPUs
 
 **Scroll Triggers**
+
 - IntersectionObserver — in-view detection for section reveals and resource saving (pauses off-screen work)
 - Custom scroll choreography — `src/scroll/triggers.ts` wires GSAP timelines to scroll positions
 
 **Styling**
+
 - Vanilla CSS — zero runtime CSS-in-JS overhead
 - CSS custom properties (design tokens) — `tokens.css` drives colors, spacing, and drive-mode theming
 - Modular stylesheets — `fonts.css`, `base.css`, `sections.css`, `ui.css`
 
 **UI Modules**
+
 - Preloader (`src/ui/preloader.ts`) — image decode gating, animated MPH counter, progress bar
 - Tachometer / HUD (`src/ui/tach.ts`) — sticky header, station readout, inversion logic
 - Drive modes store (`src/ui/modes.ts`) — pub/sub state for `comfort` / `track` / `vmax` modes
@@ -55,32 +63,40 @@ An interactive wind‑tunnel showcase of the second‑generation Ford GT. The pa
 - Easter eggs (`src/ui/eggs.ts`) — small hidden interactions
 
 **Accessibility**
+
 - Skip link, visible focus styles, ARIA attributes on all dynamic controls
 - `prefers-reduced-motion` respected across GSAP, Lenis, and the canvas wind layer
 - No autoplaying audio or video
 
 **Testing**
+
 - Vitest — unit tests for utilities and UI modules (`src/tests/*.test.ts`)
 
 **Formatting & Linting**
+
 - Prettier — consistent code style across `.ts`, `.js`, `.css`, `.html`
 - lint-staged — runs Prettier only on staged files to keep commits clean
 
 **Git Hooks**
+
 - Husky — installs hooks via the `prepare` npm script; pre-commit hook triggers lint-staged
 
 **Type Checking**
+
 - TypeScript compiler (`tsc --noEmit`) — runs as part of `npm run build` to catch type errors before bundling
 
 **Build & Deploy**
+
 - Vite production build — outputs static `dist/` ready for Netlify, Vercel, or GitHub Pages
 - `vite preview` — local preview of the production build
 
 **Runtime Dependencies**
+
 - `gsap` ^3.15.0
 - `lenis` ^1.3.25
 
 **Dev Dependencies**
+
 - `vite` ^8.1.3
 - `typescript` ^6.0.3
 - `vitest` ^4.1.9
@@ -109,10 +125,10 @@ An interactive wind‑tunnel showcase of the second‑generation Ford GT. The pa
 - Responsive assets and lazy-loading for images and media to improve perceived load and reduce bandwidth.
 - Vite dev server (HMR) and production build pipeline; the build step runs a TypeScript check (tsc --noEmit) before building.
 
-
 ## 🚀 Usage
 
 Requirements
+
 - Node.js 18+ (LTS recommended) and npm (or pnpm/yarn). Use nvm or n to manage Node versions if needed.
 - Internet access for the initial dependency install.
 
@@ -167,11 +183,13 @@ npm ci
 ```
 
 Troubleshooting
+
 - If the build fails with TypeScript errors, run the TypeScript diagnostics command above and fix errors reported by tsc.
 - If Vite chooses a different port, use the URL printed in the terminal or set PORT explicitly (use a cross-platform env setter on Windows).
 - For OOM or slow builds, increase Node memory with NODE_OPTIONS=--max_old_space_size=4096.
 
 Deploying
+
 - The build output (dist/) is a static site. Deploy dist/ to Netlify, Vercel, GitHub Pages, or any static host. If deploying to a subpath, set `base` in vite.config.ts accordingly.
 
 ## 📁 Project structure (detailed)
@@ -283,4 +301,3 @@ This project is licensed under the **MIT License** — see [LICENSE](./LICENSE) 
 ---
 
 <p align="center">Developed with ❤️ by <a href="https://github.com/AlexKim71">Alexander Gavrylov</a></p>
-

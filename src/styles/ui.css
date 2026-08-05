@@ -87,7 +87,11 @@
   align-items: center;
   gap: var(--sp-4);
   padding: var(--sp-4) clamp(1.25rem, 4vw, 4rem);
-  background: linear-gradient(180deg, color-mix(in oklab, var(--carbon) 82%, transparent), transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--carbon) 82%, transparent),
+    transparent
+  );
   transition:
     background 360ms var(--ease-out),
     color 240ms var(--ease-out);
@@ -219,7 +223,11 @@
 }
 
 .hud.is-inverted {
-  background: linear-gradient(180deg, color-mix(in oklab, var(--gulf) 88%, transparent), transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--gulf) 88%, transparent),
+    transparent
+  );
 }
 
 .hud.is-inverted .hud__brand,

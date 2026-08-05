@@ -23,13 +23,13 @@ export function initHero(mobile: boolean): void {
           img,
           { scale: 1.14, filter: 'blur(14px) brightness(0.4)' },
           { scale: 1, filter: 'blur(0px) brightness(1)', duration: 1.8 },
-          0,
+          0
         );
       }
       tl.from(lines, { yPercent: 112, duration: 1.1, stagger: 0.09 }, 0.25);
       tl.from(chrome, { opacity: 0, y: 14, duration: 0.7, stagger: 0.08 }, 0.6);
     },
-    { once: true },
+    { once: true }
   );
 
   /* ---- scroll cue nudge ---- */
@@ -67,7 +67,7 @@ export function initHero(mobile: boolean): void {
       px(((e.clientX / innerWidth) * 2 - 1) * -14);
       py((0.5 - e.clientY / innerHeight) * -8);
     },
-    { passive: true },
+    { passive: true }
   );
 
   ScrollTrigger.create({

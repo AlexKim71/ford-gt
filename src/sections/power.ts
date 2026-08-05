@@ -33,7 +33,7 @@ export function initPower(mobile: boolean): void {
           end: mobile ? 'top 18%' : 'center 45%',
           scrub: 0.4,
         },
-      },
+      }
     );
   });
 

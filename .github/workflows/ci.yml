@@ -3,9 +3,9 @@ name: CI Pipeline
 # Specify when this workflow should run
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: ['main', 'master']
   pull_request:
-    branches: [ "main", "master" ]
+    branches: ['main', 'master']
 
 jobs:
   build-and-test:
@@ -22,7 +22,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20' # Modern stable version
-          cache: 'npm'       # Cache npm dependencies to speed up the workflow
+          cache: 'npm' # Cache npm dependencies to speed up the workflow
 
       # 3. Install dependencies (using 'ci' for strict installation based on the lock file)
       - name: Install dependencies

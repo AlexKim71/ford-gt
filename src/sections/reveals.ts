@@ -25,7 +25,7 @@ export function initReveals(): void {
       fig,
       { clipPath: 'inset(0 100% 0 0)' },
       { clipPath: 'inset(0 0% 0 0)', duration: 0.7 },
-      0,
+      0
     ).fromTo(img, { scale: 1.08, xPercent: -4 }, { scale: 1, xPercent: 0, duration: 1 }, 0);
   });
 }

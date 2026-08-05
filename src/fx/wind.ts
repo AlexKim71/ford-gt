@@ -93,7 +93,12 @@ export function initWind(canvas: HTMLCanvasElement | null): WindLayer {
 
   return {
     setVelocity(v: number) {
-      gsap.to(vState, { v: Math.min(1, Math.max(0, v)), duration: 0.4, ease: 'power2.out', overwrite: true });
+      gsap.to(vState, {
+        v: Math.min(1, Math.max(0, v)),
+        duration: 0.4,
+        ease: 'power2.out',
+        overwrite: true,
+      });
     },
   };
 }
